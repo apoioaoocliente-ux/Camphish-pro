@@ -72,6 +72,7 @@ EOF
     echo -e "${WHT}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo -e "${LIME} [AUTHOR]   : Biruk Getachew (CIPHER)"
     echo -e " [PROTOCOL] : NEURAL-OVERLORD v10.0 [ZENITH]${NC}"
+    echo -e " [FEATURES] : AES-256 | Token Auth | GeoIP | WebRTC | Discord${NC}"
     echo -e "${WHT}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 }
 
@@ -79,7 +80,31 @@ EOF
 start_suite() {
     prep_env
     banner
+
+    # Step 0: Configuration
+    echo -e "${CYAN}[ CONFIGURATION ]${NC}"
+    echo -e " ${WHT}[1]${NC} Quick Start (Default Config)"
+    echo -e " ${WHT}[2]${NC} Custom Setup (Tokens/Webhooks)"
+    echo -e "${WHT}------------------------------------------------------------------------${NC}"
+    read -p " CONFIG > " config_choice
+
+    if [ "$config_choice" == "2" ]; then
+        echo -e "${CYAN}[*] Enter your configuration:${NC}"
+        read -p " Telegram Bot Token: " tg_token
+        read -p " Telegram Chat ID: " tg_chat
+        read -p " Discord Webhook URL (optional): " discord_wh
+        read -p " API Token [cipher-x-zenith-2025]: " api_token
+        read -p " Encryption Key (leave blank for auto-gen): " enc_key
+
+        [ -n "$tg_token" ] && export TELEGRAM_TOKEN="$tg_token"
+        [ -n "$tg_chat" ] && export CHAT_ID="$tg_chat"
+        [ -n "$discord_wh" ] && export DISCORD_WEBHOOK="$discord_wh"
+        [ -n "$api_token" ] && export CIPHER_API_TOKEN="$api_token"
+        [ -n "$enc_key" ] && export CIPHER_ENCRYPT_KEY="$enc_key"
+    fi
+
     # Step 1: Infrastructure
+    banner
     echo -e "${CYAN}[ SELECT INFRASTRUCTURE ]${NC}"
     echo -e " ${WHT}[1]${NC} Cloudflared (Stealth Tunnel)"
     echo -e " ${WHT}[2]${NC} Ngrok Gateway (Legacy)"
@@ -127,6 +152,7 @@ start_suite() {
 
     # Initialize Backend Engine
     echo -e "${GOLD}[*] Booting Neural Engine [Theme: $CIPHER_THEME]...${NC}"
+    echo -e "${CYAN}[✓] AES-256 Encryption | [✓] Token Auth | [✓] GeoIP | [✓] WebRTC Leak | [✓] Discord${NC}"
     if [[ -f "core/engine.py" ]]; then
         python3 core/engine.py
     else
